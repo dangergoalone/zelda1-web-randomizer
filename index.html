@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zelda 1 Randomizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Zelda 1<br>Randomizer</h1>
+      <p class="sub">The Legend of Zelda · NES · nel browser</p>
+    </header>
+
+    <section class="panel">
+      <h2>1 · ROM</h2>
+      <label class="file">
+        <input type="file" id="rom-input" accept=".nes">
+        <span>Carica la ROM</span>
+      </label>
+      <p id="rom-status" class="status">Serve "Legend of Zelda, The (USA)" PRG0. Resta sul tuo computer.</p>
+    </section>
+
+    <section class="panel" id="options" hidden>
+      <h2>2 · Opzioni</h2>
+
+      <label class="row">
+        <span>Seed</span>
+        <input type="text" id="seed" inputmode="numeric">
+        <button type="button" id="seed-random">Casuale</button>
+      </label>
+
+      <label class="check">
+        <input type="checkbox" id="spoiler" checked>
+        <span>Scarica anche lo spoiler log</span>
+      </label>
+
+      <button type="button" id="generate" class="primary">Genera</button>
+      <p id="result" class="status"></p>
+    </section>
+
+    <footer>
+      <p>La ROM non viene caricata su nessun server: tutto avviene nel tuo browser.</p>
+      <p>Non affiliato con Nintendo.</p>
+    </footer>
+  </main>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
