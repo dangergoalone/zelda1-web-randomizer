@@ -12,7 +12,9 @@ La ROM non lascia mai il tuo computer e questo repository non contiene nessun fi
 
 ## Stato
 
-Versione 0.3, prima quest:
+Versione 0.3.1, prima quest. Lo stesso seed può dare una ROM diversa dalla 0.3, perché i palazzi 1-8 non finiscono più in due schermate dove il vortice lasciava Link dalla parte sbagliata di un ostacolo.
+
+Cosa fa:
 
 - mescola i 10 oggetti principali dei palazzi 1-8 (arco, boomerang, boomerang magico, zattera, scala, flauto, bacchetta, candela rossa, libro, chiave magica);
 - mescola palazzi e caverne tra tutti gli ingressi dell'overworld;
