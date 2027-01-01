@@ -12,13 +12,26 @@ La ROM non lascia mai il tuo computer e questo repository non contiene nessun fi
 
 ## Stato
 
-Versione 0.2, prima quest:
+Versione 0.3, prima quest:
 
 - mescola i 10 oggetti principali dei palazzi 1-8 (arco, boomerang, boomerang magico, zattera, scala, flauto, bacchetta, candela rossa, libro, chiave magica);
-- ogni seed è garantito finibile da una logica di completabilità (zattera per il palazzo 4, flauto per il 5 e il 7, arco per il 6, scala per i palazzi 5-9);
-- restano fissi: le spade nelle caverne, le frecce d'argento e l'anello rosso nel palazzo 9.
+- mescola palazzi e caverne tra tutti gli ingressi dell'overworld;
+- il vortice del flauto porta alle nuove posizioni dei palazzi, con l'altezza d'arrivo ricalcolata per ogni schermata;
+- ogni seed è generato con una logica di completabilità, che tiene conto sia degli oggetti sia degli ingressi (zattera, scala, flauto);
+- i negozi che vendono candela blu, esca e bombe hanno sempre almeno un ingresso libero;
+- restano fissi: la caverna iniziale con la spada di legno, le scale-scorciatoia, le frecce d'argento e l'anello rosso nel palazzo 9.
 
 I requisiti sono stati ricavati dai dati della ROM e verificati con la guida di Nintendo Player n.5 (1992).
+
+## Test
+
+Servono Node.js 22 e la tua ROM PRG0; non c'è niente da installare.
+
+```
+ZELDA_ROM="/percorso/zelda.nes" SEEDS=1000 npm test
+```
+
+I test generano molti seed e controllano finibilità, posizione di palazzi e caverne, negozi, tabelle del vortice e byte modificati. La ROM viene solo letta.
 
 ## Riconoscimenti
 
