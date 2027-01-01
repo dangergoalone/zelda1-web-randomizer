@@ -26,6 +26,12 @@ const INSIDE = {
   9: [ITEM.SCALA],
 };
 
+// Cosa serve in più per un singolo posto: 'palazzo:oggetto originale'.
+const PLACE = {
+  // Chiave magica del palazzo 8: la stanza prima si apre solo battendo la Gohma (frecce).
+  [`8:${ITEM.CHIAVE_MAGICA}`]: [ITEM.ARCO],
+};
+
 // Cosa serve in più per prendere la triforce (o battere Ganon nel 9).
 const FINISH = {
   1: [], 2: [], 3: [], 4: [], 5: [ITEM.FLAUTO], 6: [ITEM.ARCO], 7: [], 8: [],
@@ -34,15 +40,17 @@ const FINISH = {
 
 const has = (owned, reqs) => reqs.every((r) => owned.has(r));
 
-// locations: [{ level, item }]; levelAccess: { level: [item, ...] } dall'ingresso.
+// locations: [{ level, vanilla, item }], item = oggetto messo al posto di vanilla;
+// levelAccess: { level: [item, ...] } dall'ingresso.
 export function isBeatable(locations, levelAccess = {}) {
   const enter = (lv) => [...(levelAccess[lv] || []), ...INSIDE[lv]];
+  const reach = (loc) => [...enter(loc.level), ...(PLACE[`${loc.level}:${loc.vanilla}`] ?? [])];
   const owned = new Set();
   let changed = true;
   while (changed) {
     changed = false;
     for (const loc of locations) {
-      if (!owned.has(loc.item) && has(owned, enter(loc.level))) {
+      if (!owned.has(loc.item) && has(owned, reach(loc))) {
         owned.add(loc.item);
         changed = true;
       }

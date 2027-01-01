@@ -102,7 +102,7 @@ export function randomize(original, { seed }) {
     placement = shuffleEntrances(rng);
     if (!entrancesOk(placement)) continue;
     items = rng.shuffle(LOCATIONS.map((l) => l.vanilla));
-    const locs = LOCATIONS.map((l, i) => ({ level: l.level, item: items[i] }));
+    const locs = LOCATIONS.map((l, i) => ({ ...l, item: items[i] }));
     if (isBeatable(locs, levelAccess(placement))) break;
   }
 

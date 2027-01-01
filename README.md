@@ -12,7 +12,7 @@ La ROM non lascia mai il tuo computer e questo repository non contiene nessun fi
 
 ## Stato
 
-Versione 0.3.1, prima quest. Lo stesso seed può dare una ROM diversa dalla 0.3, perché i palazzi 1-8 non finiscono più in due schermate dove il vortice lasciava Link dalla parte sbagliata di un ostacolo.
+Versione 0.3.2, prima quest. Corregge un errore di logica: in circa un seed su nove la partita non si poteva finire, perché l'arco era nel palazzo 8 dietro una Gohma, che si batte solo con le frecce, oppure lì c'era un oggetto necessario per arrivare all'arco. Questi seed ora danno una ROM diversa dalla 0.3.1; gli altri restano uguali.
 
 Cosa fa:
 

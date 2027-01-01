@@ -129,7 +129,7 @@ export function checkSeed(original, rom) {
 
   // Finibilità, solo se i palazzi ci sono tutti.
   if (Object.keys(levelAccess).length === 9) {
-    const locations = LOCATIONS.map((l) => ({ level: l.level, item: rom[l.offset] & 0x1F }));
+    const locations = LOCATIONS.map((l) => ({ ...l, item: rom[l.offset] & 0x1F }));
     if (!isBeatable(locations, levelAccess)) errors.push('finibilità: seed non finibile');
   }
   return errors;

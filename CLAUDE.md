@@ -14,7 +14,7 @@ Randomizer web per The Legend of Zelda (NES), in JavaScript puro (moduli ES), gi
 - Niente push: commit e push li decide Tommaso.
 
 ## Stato
-- v0.3.1: prima quest; oggetti dei palazzi 1-8 mescolati con logica di completabilità; palazzi e caverne mescolati tra tutti gli ingressi; tabella del vortice (0x6020) e altezze d'arrivo TeleportYs (0x6129) riscritte; frecce d'argento e anello rosso fissi nel palazzo 9.
+- v0.3.2: prima quest; oggetti dei palazzi 1-8 mescolati con logica di completabilità; palazzi e caverne mescolati tra tutti gli ingressi; tabella del vortice (0x6020) e altezze d'arrivo TeleportYs (0x6129) riscritte; frecce d'argento e anello rosso fissi nel palazzo 9. Il posto della chiave magica nel palazzo 8 richiede l'arco (Gohma nella stanza 0x1E): prima della 0.3.2 circa l'11,7% dei seed non si poteva finire.
 
 ## Casi speciali della mappa
 Passaggi che sembrano ostacoli ma non lo sono, o che chiedono un oggetto. VERIFICATI nel disassembly e sulla ROM (`test/overworld-map.js`), salvo dove indicato.
